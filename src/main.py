@@ -8,6 +8,14 @@ from bank_operator_simulator import exceptions as exc
 from bank_operator_simulator import models
 from bank_operator_simulator.reports import create_tax_report
 
+
+def not_empty(text: str) -> bool | str:
+    """If empty text were entered as data."""
+    if text.strip():
+        return True
+    return 'You forgot to enter data'
+
+
 if __name__ == '__main__':
     # 1. Приветствие
     print(
@@ -46,11 +54,13 @@ if __name__ == '__main__':
         if action == '1':
             print(f'{sep_line}'
                   f'Зарегистрировать клиента{sep_line}')
-            name = questionary.text('Введите имя клиента: ').ask()
+            name = questionary.text('Введите имя клиента: ',
+                                    validate=not_empty).ask()
             if name is None:
                 print('Action declined')
                 continue
-            passport = questionary.text('Введите паспорт: ').ask()
+            passport = questionary.text('Введите паспорт: ',
+                                        validate=not_empty).ask()
             if passport is None:
                 print('Action declined')
                 continue
@@ -66,7 +76,8 @@ if __name__ == '__main__':
         elif action == '2':
             print(f'{sep_line}'
                   f'Найти клиента по паспорту{sep_line}')
-            find_client = questionary.text('input the key passport: ').ask()
+            find_client = questionary.text('input the key passport: ',
+                                           validate=not_empty).ask()
             if find_client is None:
                 print('Action declined')
                 continue
@@ -86,7 +97,8 @@ if __name__ == '__main__':
         elif action == '4':
             print(f'{sep_line}'
                   f'Пополнить депозит{sep_line}')
-            find_client = questionary.text('input the key passport: ').ask()
+            find_client = questionary.text('input the key passport: ',
+                                           validate=not_empty).ask()
             if find_client is None:
                 print('Action declined')
                 continue
@@ -100,7 +112,7 @@ if __name__ == '__main__':
             else:
                 try:
                     raw_deposit = questionary.text(
-                        'input deposit amount: ').ask()
+                        'input deposit amount: ', validate=not_empty).ask()
                     if raw_deposit is None:
                         print('Action declined')
                         continue
@@ -115,7 +127,8 @@ if __name__ == '__main__':
         elif action == '5':
             print(f'{sep_line}'
                   f'Выдать кредит{sep_line}')
-            find_client = questionary.text('input the key passport: ').ask()
+            find_client = questionary.text('input the key passport: ',
+                                           validate=not_empty).ask()
             if find_client is None:
                 print('Action declined')
                 continue
@@ -128,7 +141,8 @@ if __name__ == '__main__':
                 print(f'Warning: {err}. try again')
             else:
                 try:
-                    raw_loan = questionary.text('input loan amount: ').ask()
+                    raw_loan = questionary.text('input loan amount: ',
+                                                validate=not_empty).ask()
                     if raw_loan is None:
                         print('Action declined')
                         continue
@@ -143,7 +157,8 @@ if __name__ == '__main__':
         elif action == '6':
             print(f'{sep_line}'
                   f'Погасить кредит{sep_line}')
-            find_client = questionary.text('input the key passport: ').ask()
+            find_client = questionary.text('input the key passport: ',
+                                           validate=not_empty).ask()
             if find_client is None:
                 print('Action declined')
                 continue
@@ -158,7 +173,8 @@ if __name__ == '__main__':
                 try:
                     print(f'loan amount: {search_result.credit}')
                     raw_transfer_amount = questionary.text(
-                        'input  pay off transfer amount: ').ask()
+                        'input  pay off transfer amount: ',
+                        validate=not_empty).ask()
                     if raw_transfer_amount is None:
                         print('Action declined')
                         continue
