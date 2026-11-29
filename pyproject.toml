@@ -7,7 +7,9 @@ authors = [
     { name = "Misticle", email = "ga.tactics.ind@gmail.com" }
 ]
 requires-python = ">=3.11"
-dependencies = []
+dependencies = [
+    "questionary>=2.1.1",
+]
 
 [project.scripts]
 bank-operator-simulator = "bank_operator_simulator:main"
@@ -19,3 +21,14 @@ build-backend = "uv_build"
 [tool.pytest.ini_options]
 pythonpath = ["src"]
 testpaths = ["tests"]
+
+[dependency-groups]
+dev = [
+    "flake8>=7.5.0",
+    "flake8-docstrings>=1.7.0",
+    "mypy>=2.4.1",
+    "pep8-naming>=0.15.1",
+    "pytest>=9.2.0",
+    "pytest-timeout>=2.4.0",
+    "ruff>=0.17.6",
+]
