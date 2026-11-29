@@ -7,7 +7,7 @@ from bank_operator_simulator.reports import log_transaction
 
 
 class Client:
-    """Client model"""
+    """Client model."""
 
     def __init__(
             self, client_number: int = 0, name: str = 'name',
@@ -37,7 +37,7 @@ class Client:
 
 
 class Bank:
-    """Bank model"""
+    """Bank model."""
 
     def __init__(
             self, name: str = "Банк",
@@ -63,7 +63,7 @@ class Bank:
         return self.client_db.get(passport)
 
     def client_data_base(self) -> None:
-        """Show client full database"""
+        """Show client full database."""
         print('client_data_base: ')
         for passport, info in self.client_db.items():
             print(info)
@@ -71,7 +71,7 @@ class Bank:
 
     @require_admin
     def deposit_money(self, passport: str, amount: Decimal) -> Decimal:
-        """внесение средств на депозитный счет"""
+        """внесение средств на депозитный счет."""
         if amount <= 0:
             raise exc.InvalidAmountError(f'Amount {amount} must be positive')
         client = self.get_client(passport)
@@ -82,7 +82,7 @@ class Bank:
 
     @require_admin
     def issue_loan(self, passport: str, amount: Decimal) -> Client:
-        """Выдача кредита"""
+        """Выдача кредита."""
         if amount <= 0:
             raise exc.InvalidAmountError(f'Amount {amount} must be positive')
         client = self.get_client(passport)
@@ -97,7 +97,7 @@ class Bank:
 
     @require_admin
     def repay_loan(self, passport: str, amount: Decimal) -> Client:
-        """Погашение кредита"""
+        """Погашение кредита."""
         if amount <= 0:
             raise exc.InvalidAmountError(f'Amount {amount} must be positive')
         client = self.get_client(passport)
@@ -122,7 +122,7 @@ class Bank:
 
 
 class Operator:
-    """Operator class to represent an operator"""
+    """Operator class to represent an operator."""
 
     # new_client - will be created here?
     def __init__(self):

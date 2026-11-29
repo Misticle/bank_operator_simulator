@@ -26,17 +26,18 @@ def create_tax_report(bank) -> tuple[Path, bool]:
     stamp = datetime.now().strftime('%Y%m%d_%H%M%S')
     report_path = TAX_DIR / f'report_{stamp}.txt'
     zip_path = TAX_DIR / f'tax_report_{stamp}.zip'
-    total_deposits = sum((c.deposit for c in bank.client_db.values()),
-                         Decimal('0'))
-    total_credits = sum((c.credit for c in bank.client_db.values()),
-                        Decimal('0'))
+    total_deposits = sum(
+        (client.deposit for client in bank.client_db.values()),
+        Decimal('0'))
+    total_credits = sum(
+        (client.credit for client in bank.client_db.values()),
+        Decimal('0'))
     balance = bank.reserves - total_deposits + 2 * total_credits
     is_valid = (balance == Decimal('5000000'))
     with open(report_path, mode='w', encoding='utf-8') as file:
         file.write(f'{stamp} | {total_deposits} | '
                    f'{total_credits} | {balance} ₽\n'
                    f'{is_valid}')
-
     with zipfile.ZipFile(zip_path, 'w',
                          compression=zipfile.ZIP_DEFLATED) as z:
         z.write(report_path, arcname=report_path.name)
