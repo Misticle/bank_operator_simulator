@@ -14,3 +14,8 @@ def sample_client() -> models.Client:
         client_number=1, name='Ivan', passport='0000 000000'
     )
     return data
+
+@pytest.fixture(autouse=True)
+def mock_admin_input(monkeypatch):
+    answers = cycle(['admin', '123'])
+    monkeypatch.setattr('builtins.input', lambda _: next(answers))
