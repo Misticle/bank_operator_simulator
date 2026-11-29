@@ -8,4 +8,8 @@ __pycache__/
 *.pyc
 # Временные файлы экспериментов
 experiment*.py
-test_experiment.py
+test_experiment.pys
+# папка логов
+reports/
+# учебная папка с файлами - УДАЛИТЬ в конце!
+experimental/

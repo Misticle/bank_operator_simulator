@@ -1,7 +1,7 @@
 from decimal import Decimal, InvalidOperation
 from bank_operator_simulator import models
 from bank_operator_simulator import exceptions as exc
-
+from bank_operator_simulator.reports import create_tax_report
 
 """
 === ТЕРМИНАЛ ОПЕРАТОРА БАНКА ===
@@ -14,7 +14,6 @@ from bank_operator_simulator import exceptions as exc
 7. [АДМИН] Проверить резервы банка
 0. Выход
 """
-
 
 if __name__ == '__main__':
     # 1. Приветствие
@@ -39,6 +38,7 @@ if __name__ == '__main__':
             '5. [АДМИН] Выдать кредит\n'
             '6. [АДМИН] Погасить кредит\n'
             '7. [АДМИН] Проверить резервы банка\n'
+            '8. [АДМИН] Отправить отчёт в налоговую\n'
             '0. Выход\n'
         )
 
@@ -152,11 +152,24 @@ if __name__ == '__main__':
             except (exc.BankError, InvalidOperation) as err:
                 print(f'Warning: {err}. try again')
 
+        elif choice == '8':
+            try:
+                zip_path, is_valid = create_tax_report(bank)
+                print(f'Report has been created in {zip_path}')
+                print(f'Zip name: {zip_path.name}')
+                if is_valid:
+                    print('Налоговая: проверка пройдена, баланс сходится!')
+                else:
+                    print(
+                        'Налоговая: ВНИМАНИЕ! Обнаружено расхождение баланса!')
+            except (exc.BankError) as err:
+                print(f'Warning: {err}. try again')
+
         elif choice == '0':
             print(f'{sep_line}'
                   f'Выход{sep_line}'
-                   'Shutting down...'
-            )
+                  'Shutting down...'
+                  )
             break
 
         else:
