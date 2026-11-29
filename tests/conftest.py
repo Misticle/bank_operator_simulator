@@ -1,4 +1,5 @@
 import pytest
+from itertools import cycle
 from bank_operator_simulator import models
 
 
