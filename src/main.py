@@ -1,47 +1,163 @@
+from decimal import Decimal, InvalidOperation
+from bank_operator_simulator import models
+from bank_operator_simulator import exceptions as exc
+
+
+"""
+=== ТЕРМИНАЛ ОПЕРАТОРА БАНКА ===
+1. Зарегистрировать клиента
+2. Найти клиента по паспорту
+3. Показать всех клиентов
+4. Пополнить депозит
+5. Выдать кредит
+6. Погасить кредит
+7. [АДМИН] Проверить резервы банка
+0. Выход
+"""
 
 
 if __name__ == '__main__':
-    print_hi('PyCharm')
+    # 1. Приветствие
+    print(
+        'Добро Пожаловать в\nBANK OPERATOR SIMULATOR\ndeveloper: Misticle'
+    )
 
-if __name__ == '__main__':
-    bank = Bank()
+    # 2. Собираем классы банка и константу счетчика клиента
+    bank = models.Bank()
     client_number = 0
+    deposit = Decimal('0')
+    sep_line: str = '\n------------------------\n'
+
+    # 3. Запуск цикла меню
     while True:
-        name = input('Введите имя клиента: ')
-        passport = input('Введите паспорт: ')
+        print(
+            '\n=== ТЕРМИНАЛ ОПЕРАТОРА БАНКА ===\n'
+            '1. Зарегистрировать клиента\n'
+            '2. Найти клиента по паспорту\n'
+            '3. Показать всех клиентов\n'
+            '4. [АДМИН] Пополнить депозит\n'
+            '5. [АДМИН] Выдать кредит\n'
+            '6. [АДМИН] Погасить кредит\n'
+            '7. [АДМИН] Проверить резервы банка\n'
+            '0. Выход\n'
+        )
 
-        print('1. Присвоили новый номер------------------------------------')
-        client_number += 1
-
-        print('2. Собрали объект-------------------------------------------')
-        client = Client(name=name, passport=passport, client_number=client_number)
-
-        print('3. Отдали банку (банк положил его в свой словарь)-----------')
         try:
-            bank.add_client(client)
-            print('New client added - success')
-        except exc.ClientAlreadyExistsError as err:
-            print(f'Warning: {err}. try again')
-
-        print('4. Вывели всех клиентов, которые сейчас есть в банке:-------')
-        bank.client_data_base()
-
-        print('5. Поиск клиента по паспорту--------------------------------')
-        find_client = input('input the key passport: ')
-        try:
-            search_result = bank.get_client(find_client)
-            print('New client found - success\n'
-                  f'Search result:\n{search_result}'
-            )
-        except exc.ClientNotFoundError as err:
-            print(f'Warning: {err}. try again')
-        else:
-            print('Кладем деньги на депозитный счет----------------------------')
-
+            choice = input('Выберите пункт меню: ')
+        except exc.BankError:
+            print('Укажите пункт меню числом от 0 до 7')
+        if choice == '1':
+            print(f'{sep_line}'
+                  f'Зарегистрировать клиента{sep_line}')
+            name = input('Введите имя клиента: ')
+            passport = input('Введите паспорт: ')
+            client_number += 1
+            client = models.Client(name=name, passport=passport,
+                                   client_number=client_number)
             try:
-                deposit = Decimal(input())
-                money_deposited = bank.deposit_money(search_result.passport, deposit)
-                print(f'Deposit amount: {deposit}')
-                print(f'Money deposited: {money_deposited}')
-            except exc.InvalidAmountError as err:
+                bank.add_client(client)
+                print('New client added - success')
+            except exc.ClientAlreadyExistsError as err:
                 print(f'Warning: {err}. try again')
+
+        elif choice == '2':
+            print(f'{sep_line}'
+                  f'Найти клиента по паспорту{sep_line}')
+            find_client = input('input the key passport: ')
+            try:
+                search_result = bank.get_client(find_client)
+                print('Client found - success\n'
+                      f'Search result:\n{search_result}'
+                      )
+            except exc.ClientNotFoundError as err:
+                print(f'Warning: {err}. try again')
+
+        elif choice == '3':
+            print(f'{sep_line}'
+                  f'Показать всех клиентов{sep_line}')
+            bank.client_data_base()
+
+        elif choice == '4':
+            print(f'{sep_line}'
+                  f'Пополнить депозит{sep_line}')
+            find_client = input('input the key passport: ')
+            try:
+                search_result = bank.get_client(find_client)
+                print('Client found - success\n'
+                      f'Search result:\n{search_result}'
+                      )
+            except exc.ClientNotFoundError as err:
+                print(f'Warning: {err}. try again')
+            else:
+                try:
+                    deposit = Decimal(input('input deposit amount: '))
+                    money_deposited = bank.deposit_money(
+                        search_result.passport, deposit)
+                    print(f'Deposit amount: {deposit}')
+                    print(f'Money deposited: {money_deposited}')
+                except (exc.InvalidAmountError, InvalidOperation) as err:
+                    print(f'Warning: {err}. try again')
+
+        elif choice == '5':
+            print(f'{sep_line}'
+                  f'Выдать кредит{sep_line}')
+            find_client = input('input the key passport: ')
+            try:
+                search_result = bank.get_client(find_client)
+                print('Client found - success\n'
+                      f'Search result:\n{search_result}'
+                      )
+            except exc.ClientNotFoundError as err:
+                print(f'Warning: {err}. try again')
+            else:
+                try:
+                    loan = Decimal(input('input loan amount: '))
+                    money_deposited = bank.issue_loan(
+                        search_result.passport, loan)
+                    print(f'loan amount: {loan}')
+                    print(f'Credit money: {money_deposited}')
+                except (exc.BankError, InvalidOperation) as err:
+                    print(f'Warning: {err}. try again')
+
+        elif choice == '6':
+            print(f'{sep_line}'
+                  f'Погасить кредит{sep_line}')
+            find_client = input('input the key passport: ')
+            try:
+                search_result = bank.get_client(find_client)
+                print('Client found - success\n'
+                      f'Search result:\n{search_result}'
+                      )
+            except exc.ClientNotFoundError as err:
+                print(f'Warning: {err}. try again')
+            else:
+                try:
+                    print(f'loan amount: {search_result.credit}')
+                    transfer_amount = Decimal(input(
+                        'input  pay off transfer amount: '))
+                    bank.repay_loan(search_result.passport, transfer_amount)
+                    print(f'Client transfered: {transfer_amount} -> ')
+                    print('Client`s loan now is: -> '
+                          f'{search_result.credit}')
+                except (exc.BankError, InvalidOperation) as err:
+                    print(f'Warning: {err}. try again')
+
+        elif choice == '7':
+            print(f'{sep_line}'
+                  f'Проверить резервы банка{sep_line}')
+            try:
+                print(
+                    f'Резервы банка составляют: \n{bank.show_reserves()} ₽.'
+                )
+            except (exc.BankError, InvalidOperation) as err:
+                print(f'Warning: {err}. try again')
+
+        elif choice == '0':
+            print(f'{sep_line}'
+                  f'Выход{sep_line}'
+                   'Shutting down...'
+            )
+            break
+
+        else:
+            print('Ошибка, повторите ввод')

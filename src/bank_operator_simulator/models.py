@@ -55,7 +55,6 @@ class Bank:
             raise exc.ClientNotFoundError(f'Passport {passport} does not exist')
         return self.client_db.get(passport)
 
-    @require_admin
     def client_data_base(self) -> None:
         """Show client full database"""
         print('client_data_base: ')
