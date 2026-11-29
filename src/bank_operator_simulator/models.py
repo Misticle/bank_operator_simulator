@@ -21,13 +21,17 @@ class Client:
         self.credit = credit
 
     def __str__(self) -> str:
+        line = '-' * 49
         return (
-            f'клиент №: {self.client_number},\n'
-            f'имя: {self.name},\n'
-            f'паспорт №: {self.passport},\n'
-            f'дата регистрации в системе: {self.reg_date},\n'
-            f'баланс счета: {self.deposit} ₽,\n'
-            f'сумма кредита: {self.credit} ₽'
+            f'\n{line}\n'
+            f'| {"Клиент №:":<28} | {self.client_number:<14} |\n'
+            f'{line}\n'
+            f'| {"Имя:":<28} | {self.name:<14} |\n'
+            f'| {"Паспорт №:":<28} | {self.passport:<14} |\n'
+            f'| {"Дата регистрации:":<28} | {str(self.reg_date):<14} |\n'
+            f'| {"Баланс счета (₽):":<28} | {self.deposit:<14} |\n'
+            f'| {"Сумма кредита (₽):":<28} | {self.credit:<14} |\n'
+            f'{line}\n'
         )
 
 
