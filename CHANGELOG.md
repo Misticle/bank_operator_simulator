@@ -7,14 +7,26 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
-### Added
-
-- Project documentation (`README.md`, `CHANGELOG.md`) on the `TUI_V_01` branch.
-
 ### Planned
 
-- Interactive arrow-key TUI menu powered by `questionary`.
 - Portable Linux build and distribution (Stage 5).
+- Enhanced tax report formatting with descriptive labels and unit tests for `reports.py`.
+
+## [0.5.0] - 2026-11-30
+
+*Merged via `TUI_V_01`.*
+
+### Added
+
+- **Interactive TUI** (`src/main.py`):
+  - Arrow-key navigation menu via `questionary.select` with grouped `questionary.Choice` items and `questionary.Separator` dividers.
+  - Interactive `questionary.text` prompts with non-empty input validation (`not_empty` callback) across all client and transaction inputs.
+  - Safe `Ctrl+C` (`None`) cancellation handling in both the main menu and operation prompts.
+- Project documentation (`README.md`, `CHANGELOG.md`).
+
+### Changed
+
+- Unified the Python environment on `.venv` managed by `uv` (`pyproject.toml`, `uv.lock`, `requirements.txt`), adding `questionary` as a runtime dependency and `pytest`/`ruff`/`flake8`/`mypy` under dev dependencies.
 
 ## [0.4.0] - 2026-11-29
 
