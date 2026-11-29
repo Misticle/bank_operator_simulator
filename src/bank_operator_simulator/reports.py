@@ -2,7 +2,7 @@ from decimal import Decimal
 from pathlib import Path
 from datetime import datetime
 
-BASE_DIR = Path(__file__).resolve().parent.parent
+BASE_DIR = Path(__file__).resolve().parent.parent.parent
 REPORTS_DIR = BASE_DIR / 'reports'  # reports/ - directory
 AUDIT_LOG_FILE = REPORTS_DIR / 'audit.log'  # reports/audit.log
 
