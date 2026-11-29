@@ -3,6 +3,7 @@ from bank_operator_simulator import exceptions as exc
 
 ADMIN_D = {'admin': '123'}
 
+
 def require_admin(func):
     @functools.wraps(func)
     def wrapper(*args, **kwargs):
@@ -17,4 +18,5 @@ def require_admin(func):
             raise exc.AdminAuthError()
         result = func(*args, **kwargs)
         return result
+
     return wrapper

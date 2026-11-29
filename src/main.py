@@ -2,7 +2,6 @@ from decimal import Decimal, InvalidOperation
 from bank_operator_simulator import models
 from bank_operator_simulator import exceptions as exc
 
-
 """
 === ТЕРМИНАЛ ОПЕРАТОРА БАНКА ===
 1. Зарегистрировать клиента
@@ -14,7 +13,6 @@ from bank_operator_simulator import exceptions as exc
 7. [АДМИН] Проверить резервы банка
 0. Выход
 """
-
 
 if __name__ == '__main__':
     # 1. Приветствие
@@ -155,8 +153,8 @@ if __name__ == '__main__':
         elif choice == '0':
             print(f'{sep_line}'
                   f'Выход{sep_line}'
-                   'Shutting down...'
-            )
+                  'Shutting down...'
+                  )
             break
 
         else:

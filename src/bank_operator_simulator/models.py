@@ -3,6 +3,7 @@ from decimal import Decimal
 
 from bank_operator_simulator import exceptions as exc
 from bank_operator_simulator.security import require_admin
+from bank_operator_simulator.reports import log_transaction
 
 
 class Client:
@@ -37,26 +38,28 @@ class Client:
 
 class Bank:
     """Bank model"""
-    
+
     def __init__(
             self, name: str = "Банк",
             reserves: Decimal = Decimal('5000000'),
     ) -> None:
         self.name = name
         self.reserves = reserves
-        self.client_db: dict[str, Client] = {} #client database
+        self.client_db: dict[str, Client] = {}  # client database
 
     def add_client(self, new_client: Client) -> None:
         """Add a client to the bank."""
         if new_client.passport in self.client_db:
-            raise exc.ClientAlreadyExistsError(f'Passport {new_client.passport} already exists')
+            raise exc.ClientAlreadyExistsError(
+                f'Passport {new_client.passport} already exists')
         self.client_db[new_client.passport] = new_client
         return None
 
     def get_client(self, passport: str) -> Client | None:
         """Get a client from the bank database."""
         if passport not in self.client_db:
-            raise exc.ClientNotFoundError(f'Passport {passport} does not exist')
+            raise exc.ClientNotFoundError(
+                f'Passport {passport} does not exist')
         return self.client_db.get(passport)
 
     def client_data_base(self) -> None:
@@ -74,6 +77,7 @@ class Bank:
         client = self.get_client(passport)
         client.deposit += amount
         self.reserves += amount
+        log_transaction('DEPOSIT', passport, amount)
         return client.deposit
 
     @require_admin
@@ -83,10 +87,12 @@ class Bank:
             raise exc.InvalidAmountError(f'Amount {amount} must be positive')
         client = self.get_client(passport)
         if amount > self.reserves:
-            raise exc.InsufficientBankFundsError(f'Amount {amount} cannot be greater than reserves')
+            raise exc.InsufficientBankFundsError(
+                f'Amount {amount} cannot be greater than reserves')
         self.reserves -= amount
         client.credit += amount
         client.deposit += amount
+        log_transaction('ISSUE_LOAN', passport, amount)
         return client
 
     @require_admin
@@ -106,6 +112,7 @@ class Bank:
         client.credit -= amount
         client.deposit -= amount
         self.reserves += amount
+        log_transaction('REPAY_LOAN', passport, amount)
         return client
 
     @require_admin
@@ -116,6 +123,7 @@ class Bank:
 
 class Operator:
     """Operator class to represent an operator"""
-    #new_client - will be created here?
+
+    # new_client - will be created here?
     def __init__(self):
         pass
