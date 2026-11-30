@@ -9,8 +9,21 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Planned
 
-- Enhanced tax report formatting with descriptive labels and unit tests for `reports.py`.
+- GUI installer and local `.desktop` launcher with icon (Stage 5 polish).
+- Unit tests for `reports.py` (`log_transaction`, `create_tax_report`).
 - Docstring cleanup across `src/bank_operator_simulator/` (`flake8-docstrings`).
+
+## [0.6.1] - 2026-11-30
+
+*Merged via `report_log_fix` (`cdf6697`).*
+
+### Changed
+
+- Formatted the tax report text output (`create_tax_report` in `src/bank_operator_simulator/reports.py`) as an aligned table with descriptive field labels (`Operation date`, `Total deposits (₽)`, `Total credits (₽)`, `Bank balance (₽)`, `Balance correct`).
+
+### Fixed
+
+- Fixed block indentation in `create_tax_report` so the text report file is closed and flushed before writing to the `.zip` archive, and `audit.log` is added while the archive is still open.
 
 ## [0.6.0] - 2026-11-30
 
