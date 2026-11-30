@@ -1,3 +1,6 @@
+"""Custom exceptions for bank operations."""
+
+
 class BankError(Exception):
     """Базовое исключение банка."""
 

@@ -1,7 +1,10 @@
+"""Transaction audit logging and tax reporting."""
+
 import zipfile
+from datetime import datetime
 from decimal import Decimal
 from pathlib import Path
-from datetime import datetime
+
 from bank_operator_simulator.security import require_admin
 
 BASE_DIR = Path(__file__).resolve().parent.parent.parent
@@ -13,6 +16,7 @@ TAX_DIR = REPORTS_DIR / 'to_tax'
 def log_transaction(
         operation: str, passport: str, amount: Decimal
 ) -> None:
+    """Append a transaction record to the audit log."""
     REPORTS_DIR.mkdir(parents=True, exist_ok=True)
     timestamp = datetime.now().strftime('%Y-%m-%d %H:%M:%S')
     with open(AUDIT_LOG_FILE, mode='a', encoding='utf-8') as file:
@@ -22,18 +26,19 @@ def log_transaction(
 
 @require_admin
 def create_tax_report(bank) -> tuple[Path, bool]:
+    """Generate a tax balance report and archive it to a ZIP file."""
     TAX_DIR.mkdir(parents=True, exist_ok=True)
     stamp = datetime.now().strftime('%Y%m%d_%H%M%S')
     report_path = TAX_DIR / f'report_{stamp}.txt'
     zip_path = TAX_DIR / f'tax_report_{stamp}.zip'
     total_deposits = sum(
         (client.deposit for client in bank.client_db.values()),
-        Decimal('0'))
+        Decimal(0))
     total_credits = sum(
         (client.credit for client in bank.client_db.values()),
-        Decimal('0'))
+        Decimal(0))
     balance = bank.reserves - total_deposits + 2 * total_credits
-    is_valid = (balance == Decimal('5000000'))
+    is_valid = (balance == Decimal(5000000))
     with open(report_path, mode='w', encoding='utf-8') as file:
         line = '─' * 45
         file.write(
@@ -55,4 +60,3 @@ def create_tax_report(bank) -> tuple[Path, bool]:
         if AUDIT_LOG_FILE.exists():
             z.write(AUDIT_LOG_FILE, arcname=AUDIT_LOG_FILE.name)
     return zip_path, is_valid
-
