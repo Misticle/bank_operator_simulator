@@ -35,12 +35,24 @@ def create_tax_report(bank) -> tuple[Path, bool]:
     balance = bank.reserves - total_deposits + 2 * total_credits
     is_valid = (balance == Decimal('5000000'))
     with open(report_path, mode='w', encoding='utf-8') as file:
-        file.write(f'{stamp} | {total_deposits} | '
-                   f'{total_credits} | {balance} ₽\n'
-                   f'{is_valid}')
+        line = '─' * 45
+        file.write(
+            f'{line}\n'
+            f"| {'Operation date:':<20} | {stamp:<18} |\n"
+            f'{line}\n'
+            f"| {'Total deposits (₽):':<20} | {total_deposits:<18} |\n"
+            f'{line}\n'
+            f"| {'Total credits (₽):':<20} | {total_credits:<18} |\n"
+            f'{line}\n'
+            f"| {'Bank balance (₽):':<20} | {balance:<18} |\n"
+            f'{line}\n'
+            f"| {'Balance correct:':<20} | {is_valid!s:<18} |\n"
+            f'{line}\n')
+
     with zipfile.ZipFile(zip_path, 'w',
                          compression=zipfile.ZIP_DEFLATED) as z:
         z.write(report_path, arcname=report_path.name)
         if AUDIT_LOG_FILE.exists():
             z.write(AUDIT_LOG_FILE, arcname=AUDIT_LOG_FILE.name)
     return zip_path, is_valid
+
