@@ -1,9 +1,10 @@
+"""Domain models for clinets, bank, and operator."""
 from datetime import date
 from decimal import Decimal
 
 from bank_operator_simulator import exceptions as exc
-from bank_operator_simulator.security import require_admin
 from bank_operator_simulator.reports import log_transaction
+from bank_operator_simulator.security import require_admin
 
 
 class Client:
@@ -11,17 +12,19 @@ class Client:
 
     def __init__(
             self, client_number: int = 0, name: str = 'name',
-            passport: str = '0000 000000', reg_date: date = date.today(),
-            deposit: Decimal = Decimal('0'), credit: Decimal = Decimal('0')
+            passport: str = '0000 000000', reg_date: date | None = None,
+            deposit: Decimal = Decimal(0), credit: Decimal = Decimal(0)
     ) -> None:
+        """Initialize client instance."""
         self.client_number = client_number
         self.name = name
         self.passport = passport
-        self.reg_date = reg_date
+        self.reg_date = reg_date if reg_date is not None else date.today()
         self.deposit = deposit
         self.credit = credit
 
     def __str__(self) -> str:
+        """Initialize bank instance."""
         line = '-' * 49
         return (
             f'\n{line}\n'
@@ -29,7 +32,7 @@ class Client:
             f'{line}\n'
             f'| {"Имя:":<28} | {self.name:<14} |\n'
             f'| {"Паспорт №:":<28} | {self.passport:<14} |\n'
-            f'| {"Дата регистрации:":<28} | {str(self.reg_date):<14} |\n'
+            f'| {"Дата регистрации:":<28} | {self.reg_date!s:<14} |\n'
             f'| {"Баланс счета (₽):":<28} | {self.deposit:<14} |\n'
             f'| {"Сумма кредита (₽):":<28} | {self.credit:<14} |\n'
             f'{line}\n'
@@ -41,8 +44,9 @@ class Bank:
 
     def __init__(
             self, name: str = "Банк",
-            reserves: Decimal = Decimal('5000000'),
+            reserves: Decimal = Decimal(5000000),
     ) -> None:
+        """Initialize bank instance."""
         self.name = name
         self.reserves = reserves
         self.client_db: dict[str, Client] = {}  # client database
@@ -53,7 +57,6 @@ class Bank:
             raise exc.ClientAlreadyExistsError(
                 f'Passport {new_client.passport} already exists')
         self.client_db[new_client.passport] = new_client
-        return None
 
     def get_client(self, passport: str) -> Client | None:
         """Get a client from the bank database."""
@@ -65,9 +68,8 @@ class Bank:
     def client_data_base(self) -> None:
         """Show client full database."""
         print('client_data_base: ')
-        for passport, info in self.client_db.items():
+        for passport, info in self.client_db.values():
             print(info)
-        return None
 
     @require_admin
     def deposit_money(self, passport: str, amount: Decimal) -> Decimal:
@@ -119,11 +121,3 @@ class Bank:
     def show_reserves(self) -> Decimal:
         """Показать текущие резервы банка (только для админа)."""
         return self.reserves
-
-
-class Operator:
-    """Operator class to represent an operator."""
-
-    # new_client - will be created here?
-    def __init__(self):
-        pass
