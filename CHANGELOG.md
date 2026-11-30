@@ -9,8 +9,23 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Planned
 
-- Portable Linux build and distribution (Stage 5).
 - Enhanced tax report formatting with descriptive labels and unit tests for `reports.py`.
+- Docstring cleanup across `src/bank_operator_simulator/` (`flake8-docstrings`).
+
+## [0.6.0] - 2026-11-30
+
+*Merged via `stage_5_portable`.*
+
+### Added
+
+- **Portable Linux packaging & installer** (Stage 5):
+  - `start.sh` — self-locating launcher script running `src/main.py` via the local `.venv` from any working directory.
+  - `install.sh` — portable installer deploying the application into a user-chosen target directory, bootstrapping `uv` if missing, and running `uv sync --no-dev`.
+  - `build_portable.sh` — build script packaging a clean distribution archive (`dist/bank_operator_simulator-portable.tar.gz`) without dev artifacts or `.git`.
+
+### Changed
+
+- Excluded `dist/` build output in `.gitignore`.
 
 ## [0.5.0] - 2026-11-30
 

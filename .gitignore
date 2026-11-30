@@ -14,3 +14,4 @@ reports/
 # учебная папка с файлами - УДАЛИТЬ в конце!
 experimental/
 ai_log.md
+dist/
