@@ -73,9 +73,27 @@ bank_operator_simulator/
 │   ├── conftest.py                     # Pytest fixtures and monkeypatch helpers
 │   └── test_bank.py                    # Unit tests for banking operations
 ├── CHANGELOG.md
+├── build_portable.sh                   # Build portable .tar.gz archive
+├── install.sh                          # Install into target directory via uv
 ├── pyproject.toml
 ├── README.md
-└── requirements.txt
+├── requirements.txt
+└── start.sh                            # Portable launcher script
+```
+
+## Portable Linux Build (Stage 5)
+
+To build a clean portable archive (`dist/bank_operator_simulator-portable.tar.gz`):
+
+```bash
+./build_portable.sh
+```
+
+To install into any directory (e.g. `~/apps/bank_operator_simulator`) and run from anywhere:
+
+```bash
+./install.sh ~/apps/bank_operator_simulator
+~/apps/bank_operator_simulator/start.sh
 ```
 
 ## Roadmap
@@ -84,4 +102,4 @@ bank_operator_simulator/
 - **Stage 2:** Custom exceptions, loan/deposit business rules, and `pytest` unit tests — *Done*
 - **Stage 3:** `@require_admin` security decorator and full CLI menu — *Done*
 - **Stage 4:** Audit logging and `.zip` tax report archiving — *Done*
-- **Stage 5:** Interactive arrow-key TUI (`questionary`) and portable Linux build — *In progress*
+- **Stage 5:** Interactive arrow-key TUI (`questionary`) and portable Linux build — *Done*
