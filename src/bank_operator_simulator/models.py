@@ -68,8 +68,9 @@ class Bank:
     def client_data_base(self) -> None:
         """Show client full database."""
         print('client_data_base: ')
-        for passport, info in self.client_db.values():
+        for passport, info in self.client_db.items():
             print(info)
+        return None
 
     @require_admin
     def deposit_money(self, passport: str, amount: Decimal) -> Decimal:
