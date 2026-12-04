@@ -13,6 +13,12 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Unit tests for `reports.py` (`log_transaction`, `create_tax_report`).
 - Docstring cleanup across `src/bank_operator_simulator/` (`flake8-docstrings`).
 
+## [0.6.3] - 2026-12-04
+
+### Fixed
+
+- Bank class method get_client fixed
+
 ## [0.6.1] - 2026-11-30
 
 *Merged via `report_log_fix` (`cdf6697`).*
